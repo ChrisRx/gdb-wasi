@@ -1,0 +1,19 @@
+--- a/gdb/event-top.c
++++ b/gdb/event-top.c
+@@ -262,8 +262,15 @@
+    be noexcept in order to avoid problems with mixing sjlj and
+    (sjlj-based) C++ exceptions.  */
+ 
++/* In WebAssembly, longjmp is an exception (-mllvm -wasm-enable-sjlj),
++   which a noexcept function would end the program on, so the longjmp
++   below leaves through this function only if it is not noexcept.  */
++
+ static void
+-gdb_rl_callback_handler (char *rl) noexcept
++gdb_rl_callback_handler (char *rl)
++#ifndef __wasm__
++  noexcept
++#endif
+ {
+   /* This is static to avoid undefined behavior when calling longjmp
+      -- gdb_exception has a destructor with side effects.  */

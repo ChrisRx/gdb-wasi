@@ -32,6 +32,9 @@ src=$OUT/src/gdb
 if [ ! -d "$src" ]; then
   mkdir -p "$src"
   tar -xf "$GDB_SRC" -C "$src" --strip-components=1
+  for p in "$here"/patches/*.patch; do
+    patch -d "$src" -p1 < "$p"
+  done
 fi
 mkdir -p "$OUT/gdb"
 cd "$OUT/gdb"
