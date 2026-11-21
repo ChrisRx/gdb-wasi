@@ -16,6 +16,9 @@ zlib, and its C shims for sockets and terminals. It writes
 
 - `scripts/deps.sh` builds GMP, MPFR, expat and libiconv.
 - `scripts/gdb.sh` builds GDB.
+- `scripts/release.sh` publishes `dist/gdb.wasm` to Cloudflare R2, gzipped,
+  and writes `dist/gdb.json`, the manifest a host downloads by (yaroze
+  embeds it as `cmd/yaroze/wasm/gdb.json`).
 - `toolchain/wasi-cc` is the compiler: wasi-sdk's clang, with exceptions and
   setjmp/longjmp as WebAssembly exception handling.
 - `support/` covers what wasi-libc leaves out:
