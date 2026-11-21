@@ -5,7 +5,9 @@
 //
 //	gdbwasi dist/gdb.wasm [gdb arguments]
 //
-// The guest's working directory is /, so paths given to GDB are absolute.
+// WASI starts the guest in /, so GDB is told to change to this directory
+// (--cd), and relative paths given to it work as they would for a GDB on
+// the host.
 package main
 
 import (
@@ -65,7 +67,7 @@ func run(path string, args []string) error {
 	wd, _ := os.Getwd()
 	cfg := wazero.NewModuleConfig().
 		WithName("").
-		WithArgs(append([]string{"gdb"}, args...)...).
+		WithArgs(append([]string{"gdb", "--cd=" + wd}, args...)...).
 		WithFSConfig(wazero.NewFSConfig().WithDirMount("/", "/")).
 		WithEnv("PWD", wd).
 		WithEnv("HOME", os.Getenv("HOME")).

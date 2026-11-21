@@ -38,17 +38,22 @@ in wazero). The host module has these functions:
   (`wasiterm.Export`, with the run's context from `wasiterm.With`).
 
 `cmd/gdbwasi` is a host to test a build with. It mounts the host's root at
-`/`, and the guest's working directory is `/`, so paths given to GDB are
-absolute:
+`/`. WASI starts the guest in `/`, so it passes GDB `--cd` with its own
+working directory, and relative paths work as they would for a GDB on the
+host. A host of its own does the same, or gives GDB absolute paths:
 
 ```sh
-go run ./cmd/gdbwasi dist/gdb.wasm -ex 'target remote localhost:1234' /abs/path/program.elf
+go run ./cmd/gdbwasi dist/gdb.wasm -ex 'target remote localhost:1234' program.elf
 ```
 
 ## Limits
 
 - **No Python, Guile or TUI.**
 - **No DAP:** `gdb -i=dap` needs threads, which wasm32-wasip1 doesn't have.
+- **No signals:** Control-C while the target runs reaches the host, not
+  GDB. A host stops the target itself, as `yaroze debug` does through its
+  server, and GDB then reports the stop. `cmd/gdbwasi` doesn't, so there
+  Control-C ends GDB.
 - **No processes:**
   - GDB can't run programs itself; it debugs remote targets only.
   - `shell`, `pipe` and `!` fail, after libiberty's fork retries (about 15
