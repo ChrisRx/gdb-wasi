@@ -1,5 +1,7 @@
 github.com/ChrisRx/wazero v0.0.0-20261116205937-3f122248aff2 h1:pR7XkDOfMLcE4cZfJusRbsF+wOoropkqQTK1gjVVWhA=
 github.com/ChrisRx/wazero v0.0.0-20261116205937-3f122248aff2/go.mod h1:FD4DCVOcDFGvOqL4aMGadFN5jGl0ugpsz7Czuiy1PLM=
+go.chrisrx.dev/pywasi v0.4.1 h1:HCWTPmIHvgre8z0S4yQfBQE/3yet03GDVXoLRinG4H4=
+go.chrisrx.dev/pywasi v0.4.1/go.mod h1:G7k2iCEeNKHeAYKqKkAJl5tM/NXEzTuxXyLTbpnlpOQ=
 golang.org/x/sys v0.44.0 h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=
 golang.org/x/sys v0.44.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
 golang.org/x/term v0.43.0 h1:S4RLU2sB31O/NCl+zFN9Aru9A/Cq2aqKpTZJ6B+DwT4=
